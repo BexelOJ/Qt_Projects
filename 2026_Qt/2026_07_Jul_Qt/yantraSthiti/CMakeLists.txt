@@ -83,6 +83,42 @@ target_link_libraries(YantraSthiti
         Qt6::Sql
 )
 
+
+# ---------------------------------------------------
+# YantraSthiti - Backend, Database and Documentation
+# These files are visible in Qt Creator only.
+# They are NOT compiled as part of the Qt application.
+# ---------------------------------------------------
+
+file(GLOB_RECURSE YANTRASTHITI_BACKEND_FILES
+    CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/backend/*"
+)
+
+file(GLOB_RECURSE YANTRASTHITI_DATABASE_FILES
+    CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/database/*"
+)
+
+file(GLOB_RECURSE YANTRASTHITI_DOCUMENTATION_FILES
+    CONFIGURE_DEPENDS
+        "${CMAKE_CURRENT_SOURCE_DIR}/docs/*"
+)
+
+set_source_files_properties(
+    ${YANTRASTHITI_BACKEND_FILES}
+    ${YANTRASTHITI_DATABASE_FILES}
+    ${YANTRASTHITI_DOCUMENTATION_FILES}
+    PROPERTIES HEADER_FILE_ONLY TRUE
+)
+
+target_sources(YantraSthiti PRIVATE
+    ${YANTRASTHITI_BACKEND_FILES}
+    ${YANTRASTHITI_DATABASE_FILES}
+    ${YANTRASTHITI_DOCUMENTATION_FILES}
+)
+
+
 # ---------------------------------------------------
 # Install
 # ---------------------------------------------------

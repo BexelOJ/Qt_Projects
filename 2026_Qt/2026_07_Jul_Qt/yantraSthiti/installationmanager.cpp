@@ -14,37 +14,37 @@ void InstallationManager::loadInstallations()
 
     // Keep the installation display order as registered.
     m_installations.append(QVariantMap{
-        {"name", "Ubuntu_Server"},
+        {"name", "EILabs_Ubuntu_Server"},
         {"ipAddress", "192.168.0.122"},
         {"status", "Unknown"}
     });
 
     m_installations.append(QVariantMap{
-        {"name", "Matlab_Server"},
+        {"name", "EILabs_Matlab_Server"},
         {"ipAddress", "192.168.0.120"},
         {"status", "Unknown"}
     });
 
     m_installations.append(QVariantMap{
-        {"name", "LDD_Server"},
+        {"name", "EILabs_LDD_Server"},
         {"ipAddress", "192.168.0.130"},
         {"status", "Unknown"}
     });
 
     m_installations.append(QVariantMap{
-        {"name", "QNX_Server"},
+        {"name", "EILabs_QNX_Server"},
         {"ipAddress", "192.168.0.132"},
         {"status", "Unknown"}
     });
 
     m_installations.append(QVariantMap{
-        {"name", "Karma_Veda"},
+        {"name", "EILabs_Karma_Veda"},
         {"ipAddress", "192.168.0.124"},
         {"status", "Unknown"}
     });
 
     m_installations.append(QVariantMap{
-        {"name", "Arch_Server"},
+        {"name", "EILabs_Arch_Server"},
         {"ipAddress", "192.168.0.134"},
         {"status", "Unknown"}
     });
