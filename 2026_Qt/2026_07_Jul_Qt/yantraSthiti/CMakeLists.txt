@@ -37,6 +37,8 @@ qt_add_qml_module(YantraSthiti
     SOURCES
         databasemanager.h
         databasemanager.cpp
+        installationmanager.h
+        installationmanager.cpp
 
     RESOURCES
         images/YantraSthiti_Logo.png
