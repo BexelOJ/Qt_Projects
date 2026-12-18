@@ -4,7 +4,7 @@ project(yantraSthiti VERSION 0.1 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Quick Sql)
+find_package(Qt6 REQUIRED COMPONENTS Quick Network)
 
 qt_standard_project_setup(REQUIRES 6.10)
 
@@ -42,6 +42,8 @@ qt_add_qml_module(YantraSthiti
 
     RESOURCES
         images/YantraSthiti_Logo.png
+        backend/src/main/java/com/eilabs/yantrasthiti/dto/MetricRequest.java
+        backend/src/main/java/com/eilabs/yantrasthiti/dto/AlertRequest.java
 )
 
 # ---------------------------------------------------
