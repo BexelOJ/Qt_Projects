@@ -1,0 +1,26 @@
+#bexin@uhp15gbr:~/Workspace/Qt_Projects/2026_Qt/2026_07_Jul_Qt/yantraSthiti/deployment/systemd$ sudo cat /etc/systemd/system/yantraSthiti.service
+[Unit]
+Description=YantraSthiti Spring Boot Backend
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+
+User=bexin
+Group=bexin
+
+WorkingDirectory=/home/bexin/Workspace/Qt_Projects/2026_Qt/2026_07_Jul_Qt/yantraSthiti/backend
+
+EnvironmentFile=/etc/yantrasthiti/yantrasthiti.env
+
+ExecStart=/usr/bin/java -jar /home/bexin/Workspace/Qt_Projects/2026_Qt/2026_07_Jul_Qt/yantraSthiti/backend/target/yantrasthiti-backend-0.0.1-SNAPSHOT.jar
+
+SuccessExitStatus=143
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
+#bexin@uhp15gbr:~/Workspace/Qt_Projects/2026_Qt/2026_07_Jul_Qt/yantraSthiti/deployment/systemd$ 
+

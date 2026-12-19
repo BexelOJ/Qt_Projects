@@ -94,6 +94,102 @@ ApplicationWindow {
                 }
             }
 
+
+            //-------------------------------------------
+            // Backend configuration
+            //-------------------------------------------
+
+            ColumnLayout {
+
+                Layout.fillWidth: true
+                spacing: 8
+
+                Label {
+                    text: "Backend Configuration"
+                    color: "#8f98a8"
+                    font.pixelSize: 14
+                }
+
+                RowLayout {
+
+                    Layout.fillWidth: true
+                    spacing: 8
+
+                    TextField {
+                        id: backendUrlField
+
+                        Layout.fillWidth: true
+
+                        text: apiClient.baseUrl
+                        placeholderText: "http://server-ip:8081"
+
+                        color: "white"
+                        font.pixelSize: 14
+
+                        background: Rectangle {
+                            color: "#1b2028"
+                            radius: 6
+                            border.color: "#394352"
+                        }
+                    }
+
+                    Button {
+                        text: "Apply"
+
+                        onClicked: {
+                            if (apiClient.setBaseUrl(
+                                    backendUrlField.text)) {
+                                backendMessage.text =
+                                        "Backend configuration updated."
+                                backendMessage.color = "#55d68a"
+                            } else {
+                                backendMessage.text =
+                                        "Invalid backend URL."
+                                backendMessage.color = "#ef5350"
+                            }
+                        }
+                    }
+
+                    Button {
+                        text: "Reset"
+
+                        onClicked: {
+                            apiClient.resetBaseUrl()
+                            backendUrlField.text = apiClient.baseUrl
+                            backendMessage.text =
+                                    "Default backend restored."
+                            backendMessage.color = "#55d68a"
+                        }
+                    }
+                }
+
+                Label {
+                    id: backendMessage
+
+                    text: "Current backend: " + apiClient.baseUrl
+                    color: "#8f98a8"
+                    font.pixelSize: 12
+
+                    wrapMode: Text.Wrap
+                    Layout.fillWidth: true
+                }
+            }
+
+            Connections {
+                target: apiClient
+
+                function onBaseUrlChanged() {
+                    backendUrlField.text = apiClient.baseUrl
+                    backendMessage.text =
+                            "Current backend: " + apiClient.baseUrl
+                }
+
+                function onRequestFailed(message) {
+                    backendMessage.text = message
+                    backendMessage.color = "#ef5350"
+                }
+            }
+
             //-------------------------------------------
             // Server selector
             //-------------------------------------------

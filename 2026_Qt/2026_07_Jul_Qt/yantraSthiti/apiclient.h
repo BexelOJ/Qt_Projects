@@ -13,6 +13,10 @@ class ApiClient : public QObject
 {
     Q_OBJECT
 
+    Q_PROPERTY(QString baseUrl
+                   READ baseUrl
+                       NOTIFY baseUrlChanged)
+
     Q_PROPERTY(QVariantList servers
                    READ servers
                        NOTIFY serversChanged)
@@ -73,6 +77,13 @@ public:
 
     QString connectionStatus() const;
 
+    QString baseUrl() const;
+
+    Q_INVOKABLE bool setBaseUrl(const QString &url);
+
+    Q_INVOKABLE void resetBaseUrl();
+
+
     Q_INVOKABLE void fetchServers();
 
     Q_INVOKABLE void selectServer(qint64 serverId);
@@ -85,6 +96,7 @@ public:
 
 signals:
 
+    void baseUrlChanged();
     void serversChanged();
     void selectedServerChanged();
     void serverChanged();
@@ -105,7 +117,7 @@ private:
 
     QNetworkAccessManager m_networkManager;
 
-    QString m_baseUrl = "http://localhost:8081";
+    QString m_baseUrl;
 
     QVariantList m_servers;
     QVariantList m_metrics;

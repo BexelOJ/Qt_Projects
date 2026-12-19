@@ -7,15 +7,104 @@
 #include <QJsonDocument>
 #include <QUrl>
 #include <QDebug>
+#include <QSettings>
+#include <QRegularExpression>
 
 ApiClient::ApiClient(QObject *parent)
     : QObject(parent)
 {
+    QSettings settings;
+
+#ifdef Q_OS_ANDROID
+    const QString defaultUrl = "http://192.168.0.129:8081";
+#else
+    const QString defaultUrl = "http://localhost:8081";
+#endif
+
+    m_baseUrl = settings.value(
+                            "backend/baseUrl",
+                            defaultUrl
+                            ).toString();
+
+    // Remove trailing slash.
+    while (m_baseUrl.endsWith('/'))
+        m_baseUrl.chop(1);
+
+    qDebug() << "Backend URL:" << m_baseUrl;
 }
 
 //--------------------------------------------------
 // Getters
 //--------------------------------------------------
+
+QString ApiClient::baseUrl() const
+{
+    return m_baseUrl;
+}
+
+bool ApiClient::setBaseUrl(const QString &url)
+{
+    QString newUrl = url.trimmed();
+
+    while (newUrl.endsWith('/'))
+        newUrl.chop(1);
+
+    const QUrl parsedUrl(newUrl);
+
+    if (!parsedUrl.isValid()
+        || (parsedUrl.scheme() != "http"
+            && parsedUrl.scheme() != "https")
+        || parsedUrl.host().isEmpty()
+        || parsedUrl.port(-1) == 0
+        || parsedUrl.hasQuery()
+        || parsedUrl.hasFragment()
+        || !parsedUrl.userInfo().isEmpty()) {
+
+        emit requestFailed("Invalid backend URL.");
+        return false;
+    }
+
+    if (m_baseUrl == newUrl)
+        return true;
+
+    m_baseUrl = newUrl;
+
+    QSettings settings;
+    settings.setValue("backend/baseUrl", m_baseUrl);
+    settings.sync();
+
+    emit baseUrlChanged();
+
+    // Reset data belonging to the previous backend.
+    m_servers.clear();
+    m_metrics.clear();
+    m_alerts.clear();
+    m_selectedServerId = -1;
+    m_serverName.clear();
+    m_ip.clear();
+
+    emit serversChanged();
+    emit metricsChanged();
+    emit alertsChanged();
+    emit selectedServerChanged();
+    emit serverChanged();
+
+    updateConnectionStatus(false);
+
+    // Fetch data from the new backend.
+    fetchServers();
+
+    return true;
+}
+
+void ApiClient::resetBaseUrl()
+{
+#ifdef Q_OS_ANDROID
+    setBaseUrl("http://192.168.0.129:8081");
+#else
+    setBaseUrl("http://localhost:8081");
+#endif
+}
 
 QVariantList ApiClient::servers() const
 {

@@ -13,6 +13,11 @@ int main(int argc, char *argv[])
 
     QGuiApplication app(argc, argv);
 
+    // Application identity for persistent QSettings.
+    QCoreApplication::setOrganizationName("EILabs");
+    QCoreApplication::setOrganizationDomain("eilabs.com");
+    QCoreApplication::setApplicationName("YantraSthiti");
+
     // API client
     ApiClient apiClient;
 
