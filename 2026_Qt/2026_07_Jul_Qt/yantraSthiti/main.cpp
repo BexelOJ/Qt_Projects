@@ -1,22 +1,20 @@
-
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QCoreApplication>
 
-#include "databasemanager.h"
+#include "apiclient.h"
 #include "installationmanager.h"
 
 int main(int argc, char *argv[])
 {
-    qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard"));
+    qputenv("QT_IM_MODULE",
+            QByteArray("qtvirtualkeyboard"));
 
     QGuiApplication app(argc, argv);
 
-    // Database manager
-    databasemanager database;
-
-    database.connectToDatabase();
-    database.readLatestMetric();
+    // API client
+    ApiClient apiClient;
 
     // Installation manager
     InstallationManager installationManager;
@@ -26,8 +24,8 @@ int main(int argc, char *argv[])
 
     // Expose C++ objects to QML
     engine.rootContext()->setContextProperty(
-        "database",
-        &database
+        "apiClient",
+        &apiClient
         );
 
     engine.rootContext()->setContextProperty(
@@ -45,7 +43,17 @@ int main(int argc, char *argv[])
         Qt::QueuedConnection
         );
 
-    engine.loadFromModule("yantraSthiti", "Main");
+    engine.loadFromModule(
+        "yantraSthiti",
+        "Main"
+        );
+
+    if (engine.rootObjects().isEmpty())
+        return -1;
+
+    // Start asynchronous API communication.
+    apiClient.fetchServers();
 
     return app.exec();
 }
+

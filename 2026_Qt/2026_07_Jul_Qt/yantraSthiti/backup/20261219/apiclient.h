@@ -1,5 +1,5 @@
-#ifndef DATABASEMANAGER_H
-#define DATABASEMANAGER_H
+#ifndef APICLIENT_H
+#define APICLIENT_H
 
 #include <QObject>
 #include <QString>
@@ -42,6 +42,6 @@ private:
     double m_disk = 0.0;
 };
 
-#endif // DATABASEMANAGER_H
+#endif // APICLIENT_H
 
 

@@ -20,8 +20,8 @@ endif()
 # ---------------------------------------------------
 qt_add_executable(YantraSthiti
     main.cpp
-    databasemanager.cpp
-    databasemanager.h
+    apiclient.cpp
+    apiclient.h
 )
 
 # ---------------------------------------------------
@@ -35,8 +35,8 @@ qt_add_qml_module(YantraSthiti
         MetricGraph.qml
 
     SOURCES
-        databasemanager.h
-        databasemanager.cpp
+        apiclient.h
+        apiclient.cpp
         installationmanager.h
         installationmanager.cpp
 
@@ -82,7 +82,7 @@ set_target_properties(YantraSthiti PROPERTIES
 target_link_libraries(YantraSthiti
     PRIVATE
         Qt6::Quick
-        Qt6::Sql
+        Qt6::Network
 )
 
 
@@ -129,3 +129,5 @@ install(TARGETS YantraSthiti
     LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )
+
+

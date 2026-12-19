@@ -62,7 +62,7 @@ ApplicationWindow {
 
                 Image {
 
-                    source: "qrc:/qt/qml/yantraSthiti/images/YantraSthiti_Logo.jpg"
+                    source: "qrc:/qt/qml/yantraSthiti/images/YantraSthiti_Logo.png"
 
                     Layout.preferredWidth: 48
                     Layout.preferredHeight: 48
@@ -83,10 +83,12 @@ ApplicationWindow {
                     Layout.fillWidth: true
                 }
 
-              Label {
-                    text: "● Connected"
+                Label {
+                    text: "● " + apiClient.connectionStatus
 
-                    color: "#55d68a"
+                    color: apiClient.connectionStatus === "Connected"
+                           ? "#55d68a"
+                           : "#ef5350"
 
                     font.pixelSize: 16
                 }
@@ -111,22 +113,21 @@ ApplicationWindow {
                 }
 
                 ComboBox {
-
                     id: serverComboBox
 
                     Layout.fillWidth: true
 
-                    model: [
-                        "Ei_Labs_Server_Ser",
-                        "Ei_Labs_Server_LDD",
-                        "Ei_Labs_Server_Yoc",
-                        "Ei_Labs_Server_Ved"
-                        ]
+                    model: apiClient.servers
 
-                            currentIndex: 0
+                    textRole: "deviceName"
+                    valueRole: "serverId"
 
-                            font.pixelSize: 16
-                        }
+                    font.pixelSize: 16
+
+                    onActivated: {
+                        apiClient.selectServer(currentValue)
+                    }
+                }
             }
 
         //-------------------------------------------
@@ -141,7 +142,7 @@ ApplicationWindow {
 
             Label {
 
-                text: database.serverName
+                text: apiClient.serverName
 
                 color: "white"
 
@@ -151,7 +152,7 @@ ApplicationWindow {
 
             Label {
 
-                text: database.ip
+                text: apiClient.ip
 
                 color: "#8f98a8"
 
@@ -176,7 +177,7 @@ ApplicationWindow {
 
             MetricCard {
                 title: "CPU"
-                metricValue: database.cpu
+                metricValue: apiClient.cpu
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: 140
@@ -184,7 +185,7 @@ ApplicationWindow {
 
             MetricCard {
                 title: "RAM"
-                metricValue: database.ram
+                metricValue: apiClient.ram
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: 140
@@ -192,7 +193,7 @@ ApplicationWindow {
 
             MetricCard {
                 title: "DISK"
-                metricValue: database.disk
+                metricValue: apiClient.disk
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: 140
